@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import TermsPage from "./terms";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Splitat",
+  title: "Terms & Conditions | Nisrent",
   description:
-    "Read the Terms and Conditions of Splitat, a platform for sharing commercial store space across India.",
+    "Read the Terms and Conditions of Nisrent, a platform for sharing commercial store space across India.",
   alternates: {
-    canonical: "https://www.Splitat.com/terms",
+    canonical: "https://www.Nisrent.com/terms",
   },
   robots: {
     index: true,

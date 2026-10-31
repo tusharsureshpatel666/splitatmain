@@ -17,7 +17,7 @@ const Blogpage = () => {
   return (
     <div className="mt-[90px]">
       <Heading
-        title="Splitat Blog"
+        title="Nisrent Blog"
         description="Explore ideas, guides, and the latest updates in development, tech, and beyond."
         className="text-center mb-4"
       />

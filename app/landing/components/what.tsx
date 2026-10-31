@@ -47,7 +47,7 @@ const StoreTypeGrid = () => {
     <div className="w-full  md:px-4 py-10">
       {/* Heading */}
       <Heading
-        title="Explore what you can do with Splitat"
+        title="Explore what you can do with Nisrent"
         className="mb-8 text-xs max-w-lg"
       />
 

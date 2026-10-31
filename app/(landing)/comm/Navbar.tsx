@@ -10,12 +10,12 @@ export default function Navbar() {
         <Link
           href="#"
           className="flex items-center gap-2.5"
-          aria-label="SplitAt home"
+          aria-label="Nisrent home"
         >
           <div className="flex items-center gap-2">
-            <Image src={"/logo.svg"} width={50} height={50} alt="hello" />
+            <Image src={"/logo.svg"} width={"30"} height={"30"} alt="hello" />
             <span className="text-lg font-bold tracking-tight">
-              Splitat<span className="text-[#7957e8]">.</span>
+              Nisrent<span className="text-[#7957e8]">.</span>
             </span>
           </div>
         </Link>

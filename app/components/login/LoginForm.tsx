@@ -15,7 +15,7 @@ const LoginForm = () => {
         <div className="flex  justify-center mb-10">
           <Image
             src="/logo.svg"
-            alt="Splitat Logo"
+            alt="Nisrent Logo"
             width={56}
             height={56}
             priority
@@ -25,7 +25,7 @@ const LoginForm = () => {
 
         {/* Heading */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-semibold ">Welcome to Splitat</h1>
+          <h1 className="text-3xl font-semibold ">Welcome to Nisrent</h1>
         </div>
 
         {/* Login Label */}
@@ -75,7 +75,7 @@ const LoginForm = () => {
 
         {/* Terms */}
         <p className="text-center text-xs text-gray-600 mt-6 leading-relaxed">
-          By continuing, you agree to Splitat&apos;s Terms of Service and
+          By continuing, you agree to Nisrent&apos;s Terms of Service and
           Privacy Policy.
         </p>
       </div>

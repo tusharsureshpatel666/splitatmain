@@ -24,13 +24,13 @@ const LoginForm = () => {
           >
             <Image
               src="/logo.svg"
-              alt="SplitAt"
+              alt="Nisrent"
               width={40}
               height={40}
               priority
             />
             <span className="text-xl font-bold tracking-tight text-[#17151d] dark:text-white">
-              splitat<span className="text-[#7855e8]">.</span>
+              Nisrent<span className="text-[#7855e8]">.</span>
             </span>
           </Link>
 
@@ -88,7 +88,7 @@ const LoginForm = () => {
           </div>
 
           <p className="relative z-10 mt-6 text-xs text-[#8b849c] dark:text-[#8e879e]">
-            © {new Date().getFullYear()} SplitAt. Built for what's next.
+            © {new Date().getFullYear()} Nisrent. Built for what's next.
           </p>
         </section>
 
@@ -99,13 +99,13 @@ const LoginForm = () => {
             <Link href="/" className="flex items-center gap-2 lg:hidden">
               <Image
                 src="/logo.svg"
-                alt="SplitAt"
+                alt="Nisrent"
                 width={34}
                 height={34}
                 priority
               />
               <span className="text-lg font-bold tracking-tight">
-                splitat<span className="text-[#7957e8]">.</span>
+                Nisrent<span className="text-[#7957e8]">.</span>
               </span>
             </Link>
 
@@ -136,7 +136,7 @@ const LoginForm = () => {
               </p>
 
               <h2 className="text-[32px] font-semibold leading-tight tracking-[-0.045em] text-[#17151d] dark:text-white sm:text-4xl">
-                Sign in to SplitAt
+                Sign in to Nisrent
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-[#817b8d] dark:text-[#a49cb2]">
@@ -184,7 +184,7 @@ const LoginForm = () => {
                 </p>
                 <p className="mt-1 text-xs leading-5 text-[#8b8495] dark:text-[#a099ad]">
                   Sign in securely to continue exploring opportunities with
-                  SplitAt.
+                  Nisrent.
                 </p>
               </div>
             </div>
@@ -193,7 +193,7 @@ const LoginForm = () => {
           {/* Footer */}
           <footer className="flex flex-col items-center justify-between gap-3 border-t border-[#f0edf3] pt-5 text-center dark:border-white/[0.08] sm:flex-row">
             <p className="text-[11px] text-[#a19bab] dark:text-[#8e879e]">
-              © {new Date().getFullYear()} SplitAt
+              © {new Date().getFullYear()} Nisrent
             </p>
 
             <div className="flex items-center gap-5 text-[11px] text-[#8b8495] dark:text-[#a49cb4]">

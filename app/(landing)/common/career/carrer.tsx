@@ -24,7 +24,7 @@ export default function FrontendDeveloperJob() {
         <p>
           We are looking for a skilled Frontend Developer to help build modern,
           scalable, and user-friendly web applications at{" "}
-          <strong>Splitat</strong>.
+          <strong>Nisrent</strong>.
         </p>
 
         <div>

@@ -1,5 +1,5 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: "https://splitat.com",
+  siteUrl: "https://Nisrent.com",
   generateRobotsTxt: true,
 };

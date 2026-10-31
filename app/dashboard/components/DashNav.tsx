@@ -58,11 +58,11 @@ const DashNav = () => {
          backdrop-blur-lg
       "
     >
-      <Link href="/dashboard" className="flex items-center ">
-        <Image src="/logo.svg" alt="logo" width={50} height={50} />
+      <Link href="/dashboard" className="flex gap-2 items-center ">
+        <Image src="/logo.svg" alt="logo"width={"30"} height={"30"} />
 
         <span className="text-lg font-bold tracking-tight">
-          Splitat<span className="text-[#7957e8]">.</span>
+          Nisrent<span className="text-[#7957e8]">.</span>
         </span>
       </Link>
 

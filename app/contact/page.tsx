@@ -3,18 +3,18 @@ import ContactPage from "../(landing)/common/contact/Contact";
 import PropertyDetailsPage from "../dashboard/store/[id]/components/property";
 
 export const metadata: Metadata = {
-  title: "Contact Splitat | Store Sharing Platform in India",
+  title: "Contact Nisrent | Store Sharing Platform in India",
   description:
-    "Get in touch with Splitat. Contact us for support, partnerships, business inquiries, or questions about sharing commercial store space in India.",
+    "Get in touch with Nisrent. Contact us for support, partnerships, business inquiries, or questions about sharing commercial store space in India.",
   keywords: [
-    "contact Splitat",
-    "Splitat support",
+    "contact Nisrent",
+    "Nisrent support",
     "store sharing contact",
     "commercial space sharing India",
     "retail space platform contact",
   ],
   alternates: {
-    canonical: "https://www.Splitat.com/contact",
+    canonical: "https://www.Nisrent.com/contact",
   },
   robots: {
     index: true,

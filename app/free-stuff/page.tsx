@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 const CouponPage = () => {
   const [copied, setCopied] = useState(false);
 
-  const couponCode = "FREESplitat";
+  const couponCode = "FREENisrent";
 
   const handleCopy = () => {
     navigator.clipboard.writeText(couponCode);

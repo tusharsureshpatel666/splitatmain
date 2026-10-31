@@ -4,26 +4,26 @@ import FrontendDeveloperJob from "./carrer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Careers at Splitat | Join Our Store Sharing Startup",
+  title: "Careers at Nisrent | Join Our Store Sharing Startup",
   description:
-    "Explore career opportunities at Splitat. Join our mission to revolutionize commercial store space sharing and help small businesses reduce rental costs across India.",
+    "Explore career opportunities at Nisrent. Join our mission to revolutionize commercial store space sharing and help small businesses reduce rental costs across India.",
   keywords: [
-    "Splitat careers",
-    "Splitat jobs",
+    "Nisrent careers",
+    "Nisrent jobs",
     "startup jobs India",
     "commercial real estate startup jobs",
     "retail tech jobs",
-    "join Splitat team",
+    "join Nisrent team",
   ],
   alternates: {
-    canonical: "https://www.Splitat.com/careers",
+    canonical: "https://www.Nisrent.com/careers",
   },
   openGraph: {
-    title: "Careers at Splitat",
+    title: "Careers at Nisrent",
     description:
-      "Join Splitat and help build the future of commercial store space sharing in India.",
-    url: "https://www.Splitat.com/careers",
-    siteName: "Splitat",
+      "Join Nisrent and help build the future of commercial store space sharing in India.",
+    url: "https://www.Nisrent.com/careers",
+    siteName: "Nisrent",
     type: "website",
   },
   robots: {

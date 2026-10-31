@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Heading from "@/app/dashboard/components/heading";
 
-const SplitatAuthSection = () => {
+const NisrentAuthSection = () => {
   const router = useRouter();
 
   return (
@@ -16,7 +16,7 @@ const SplitatAuthSection = () => {
           {/* Left Content */}
           <div className="flex-1 text-center md:text-left space-y-5">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold leading-tight">
-              Log in to manage your <br className="hidden sm:block" /> Splitat
+              Log in to manage your <br className="hidden sm:block" /> Nisrent
               account
             </h1>
 
@@ -31,7 +31,7 @@ const SplitatAuthSection = () => {
                 onClick={() => router.push("/dashboard")}
                 className="w-full sm:w-auto px-6 py-5 text-sm sm:text-base"
               >
-                Log in to Splitat
+                Log in to Nisrent
               </Button>
 
               <Button
@@ -49,7 +49,7 @@ const SplitatAuthSection = () => {
             <div className="bg-gray-100 dark:bg-zinc-900 rounded-xl p-4 sm:p-6 w-full max-w-md">
               <Image
                 src="/begin.svg"
-                alt="Splitat users"
+                alt="Nisrent users"
                 width={500}
                 height={400}
                 className="w-full h-auto object-contain"
@@ -63,4 +63,4 @@ const SplitatAuthSection = () => {
   );
 };
 
-export default SplitatAuthSection;
+export default NisrentAuthSection;

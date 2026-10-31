@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SplitAt — Make space work harder",
+  title: "Nisrent — Make space work harder",
   description:
-    "Discover flexible commercial spaces, share unused space, and grow your business with SplitAt.",
+    "Discover flexible commercial spaces, share unused space, and grow your business with Nisrent.",
 };
 
 export default function RootLayout({

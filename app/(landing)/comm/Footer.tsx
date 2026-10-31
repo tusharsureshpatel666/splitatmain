@@ -9,9 +9,9 @@ const footerLinks = {
     { label: "For space owners", href: "#owners" },
   ],
   Company: [
-    { label: "About SplitAt", href: "#about" },
+    { label: "About Nisrent", href: "#about" },
     { label: "FAQs", href: "#faq" },
-    { label: "Contact", href: "mailto:hello@splitat.com" },
+    { label: "Contact", href: "mailto:hello@Nisrent.com" },
   ],
   Legal: [
     { label: "Privacy policy", href: "#privacy" },
@@ -27,17 +27,17 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2">
               <Image src={"/logo.svg"} width={50} height={50} alt="hello" />
-              <h1 className="text-2xl font-semibold">Splitat</h1>
+              <h1 className="text-2xl font-semibold">Nisrent</h1>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-6 text-neutral-500">
               Commercial space, reimagined. Find your fit, share what you have,
               and make every square foot count.
             </p>
             <a
-              href="mailto:hello@splitat.com"
+              href="mailto:hello@Nisrent.com"
               className="mt-5 inline-flex items-center gap-2 text-xs font-bold"
             >
-              hello@splitat.com <ArrowUpRight size={13} />
+              hello@Nisrent.com <ArrowUpRight size={13} />
             </a>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
@@ -63,7 +63,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="flex flex-col justify-between gap-4 pt-6 text-[10px] text-neutral-500 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} SplitAt. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Nisrent. All rights reserved.</p>
           <p>Built for the businesses building what&apos;s next.</p>
           <div className="flex gap-3">
             <a

@@ -72,7 +72,7 @@ export default function ListedStore() {
           No spaces listed yet
         </h3>
         <p className="mt-2 text-sm text-zinc-500">
-          Be the first to list a space on SplitAt.
+          Be the first to list a space on Nisrent.
         </p>
         <Link
           href="/dashboard/addstore"

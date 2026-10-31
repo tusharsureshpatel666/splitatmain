@@ -29,7 +29,7 @@ const Navbar = () => {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <Image src="/logo.svg" alt="logo" width={50} height={50} />
-          <h2 className="text-xl font-semibold ">Splitat</h2>
+          <h2 className="text-xl font-semibold ">Nisrent</h2>
         </Link>
 
         {/* Desktop Links */}
@@ -120,7 +120,7 @@ const Navbar = () => {
                 </Link>
                 <Link href="/dashboard">
                   <Button className="w-full rounded-md">
-                    Get Splitat Free
+                    Get Nisrent Free
                   </Button>
                 </Link>
               </div>

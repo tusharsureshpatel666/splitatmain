@@ -116,7 +116,7 @@ export default function PhoneModal() {
             </h2>
 
             <p className="mt-2 max-w-[310px] text-xs leading-6 text-zinc-500 dark:text-zinc-400">
-              Keep your SplitAt account connected. We’ll use your number for
+              Keep your Nisrent account connected. We’ll use your number for
               important account updates.
             </p>
           </div>
@@ -220,7 +220,7 @@ export default function PhoneModal() {
           {/* Privacy note */}
           <div className="mt-6 border-t border-zinc-200/80 pt-5 dark:border-white/[0.08]">
             <p className="text-center text-xs leading-5 text-zinc-500 dark:text-zinc-400">
-              Your contact details are used for important SplitAt account
+              Your contact details are used for important Nisrent account
               updates. You can update your number later in your profile.
             </p>
           </div>

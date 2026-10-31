@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://splitat.com
+Host: https://Nisrent.com
 
 # Sitemaps
-Sitemap: https://splitat.com/sitemap.xml
+Sitemap: https://Nisrent.com/sitemap.xml

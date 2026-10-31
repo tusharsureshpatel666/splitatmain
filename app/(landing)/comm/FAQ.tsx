@@ -6,8 +6,8 @@ import SectionHeading from "./SectionHeading";
 
 const questions = [
   {
-    q: "What is SplitAt?",
-    a: "SplitAt is a commercial-space marketplace concept that helps businesses discover spaces and helps owners make better use of underused areas, time slots, or square footage.",
+    q: "What is Nisrent?",
+    a: "Nisrent is a commercial-space marketplace concept that helps businesses discover spaces and helps owners make better use of underused areas, time slots, or square footage.",
   },
   {
     q: "Can I book a space for just a few hours or days?",
@@ -19,7 +19,7 @@ const questions = [
   },
   {
     q: "How do I list my commercial space?",
-    a: "Start by sharing your space type, location, availability, and preferred terms. The SplitAt team can then help you prepare a listing and connect with potential users.",
+    a: "Start by sharing your space type, location, availability, and preferred terms. The Nisrent team can then help you prepare a listing and connect with potential users.",
   },
   {
     q: "Are listings and bookings verified?",
@@ -45,7 +45,7 @@ export default function FAQ() {
         <p className="mt-6 text-xs text-gray-500 dark:text-neutral-400">
           Still curious?{" "}
           <a
-            href="mailto:hello@splitat.com"
+            href="mailto:hello@Nisrent.com"
             className="font-semibold text-purple-700 underline underline-offset-4 transition-colors hover:text-purple-500 dark:text-purple-300 dark:hover:text-purple-200"
           >
             Talk to our team

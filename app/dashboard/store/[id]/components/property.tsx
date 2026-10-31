@@ -110,7 +110,7 @@ export default function PropertyDetailsPage() {
       try {
         await navigator.share({
           title: property.title,
-          text: `Check out ${property.title} on SplitAt`,
+          text: `Check out ${property.title} on Nisrent`,
           url,
         });
       } catch {

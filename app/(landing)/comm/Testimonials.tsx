@@ -4,7 +4,7 @@ import SectionHeading from "./SectionHeading";
 const reviews = [
   {
     quote:
-      "We needed a small space for weekend workshops—not a five-year lease. SplitAt helped us find a place that made sense for our budget.",
+      "We needed a small space for weekend workshops—not a five-year lease. Nisrent helped us find a place that made sense for our budget.",
     name: "Aarav Mehta",
     role: "Creative workshop founder",
     initials: "AM",

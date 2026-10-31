@@ -166,7 +166,7 @@ const UserBussiness = () => {
             </div>
             <div>
               <p className="text-sm font-bold tracking-tight text-gray-950 dark:text-white">
-                SplitAt
+                Nisrent
               </p>
               <p className="text-[11px] text-gray-500 dark:text-gray-400">
                 Personalise your experience
@@ -348,7 +348,7 @@ const UserBussiness = () => {
               </>
             ) : (
               <>
-                Continue to SplitAt
+                Continue to Nisrent
                 <ArrowRight className="ml-2" size={17} />
               </>
             )}
