@@ -425,3 +425,12 @@ model AppointmentNotif {
   
 }
 
+
+model visit{
+  id String @id @default(uuid())
+  url String
+  name String
+  email String
+  phone String
+  
+}

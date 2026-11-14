@@ -108,6 +108,11 @@ export type Appointment = $Result.DefaultSelection<Prisma.$AppointmentPayload>
  * 
  */
 export type AppointmentNotif = $Result.DefaultSelection<Prisma.$AppointmentNotifPayload>
+/**
+ * Model visit
+ * 
+ */
+export type visit = $Result.DefaultSelection<Prisma.$visitPayload>
 
 /**
  * Enums
@@ -454,6 +459,16 @@ export class PrismaClient<
     * ```
     */
   get appointmentNotif(): Prisma.AppointmentNotifDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.visit`: Exposes CRUD operations for the **visit** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Visits
+    * const visits = await prisma.visit.findMany()
+    * ```
+    */
+  get visit(): Prisma.visitDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -906,7 +921,8 @@ export namespace Prisma {
     Tour: 'Tour',
     Blog: 'Blog',
     Appointment: 'Appointment',
-    AppointmentNotif: 'AppointmentNotif'
+    AppointmentNotif: 'AppointmentNotif',
+    visit: 'visit'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -922,7 +938,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "otp" | "store" | "communityStore" | "communityImage" | "storeImage" | "storeLike" | "conversation" | "message" | "notification" | "tourNotification" | "userPresence" | "agreement" | "storeAnlyalic" | "businessTypeCache" | "tour" | "blog" | "appointment" | "appointmentNotif"
+      modelProps: "user" | "otp" | "store" | "communityStore" | "communityImage" | "storeImage" | "storeLike" | "conversation" | "message" | "notification" | "tourNotification" | "userPresence" | "agreement" | "storeAnlyalic" | "businessTypeCache" | "tour" | "blog" | "appointment" | "appointmentNotif" | "visit"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2332,6 +2348,80 @@ export namespace Prisma {
           }
         }
       }
+      visit: {
+        payload: Prisma.$visitPayload<ExtArgs>
+        fields: Prisma.visitFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.visitFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.visitFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload>
+          }
+          findFirst: {
+            args: Prisma.visitFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.visitFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload>
+          }
+          findMany: {
+            args: Prisma.visitFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload>[]
+          }
+          create: {
+            args: Prisma.visitCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload>
+          }
+          createMany: {
+            args: Prisma.visitCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.visitCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload>[]
+          }
+          delete: {
+            args: Prisma.visitDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload>
+          }
+          update: {
+            args: Prisma.visitUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload>
+          }
+          deleteMany: {
+            args: Prisma.visitDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.visitUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.visitUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload>[]
+          }
+          upsert: {
+            args: Prisma.visitUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$visitPayload>
+          }
+          aggregate: {
+            args: Prisma.VisitAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVisit>
+          }
+          groupBy: {
+            args: Prisma.visitGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VisitGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.visitCountArgs<ExtArgs>
+            result: $Utils.Optional<VisitCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2459,6 +2549,7 @@ export namespace Prisma {
     blog?: BlogOmit
     appointment?: AppointmentOmit
     appointmentNotif?: AppointmentNotifOmit
+    visit?: visitOmit
   }
 
   /* Types for Logging */
@@ -24481,6 +24572,1006 @@ export namespace Prisma {
 
 
   /**
+   * Model visit
+   */
+
+  export type AggregateVisit = {
+    _count: VisitCountAggregateOutputType | null
+    _min: VisitMinAggregateOutputType | null
+    _max: VisitMaxAggregateOutputType | null
+  }
+
+  export type VisitMinAggregateOutputType = {
+    id: string | null
+    url: string | null
+    name: string | null
+    email: string | null
+    phone: string | null
+  }
+
+  export type VisitMaxAggregateOutputType = {
+    id: string | null
+    url: string | null
+    name: string | null
+    email: string | null
+    phone: string | null
+  }
+
+  export type VisitCountAggregateOutputType = {
+    id: number
+    url: number
+    name: number
+    email: number
+    phone: number
+    _all: number
+  }
+
+
+  export type VisitMinAggregateInputType = {
+    id?: true
+    url?: true
+    name?: true
+    email?: true
+    phone?: true
+  }
+
+  export type VisitMaxAggregateInputType = {
+    id?: true
+    url?: true
+    name?: true
+    email?: true
+    phone?: true
+  }
+
+  export type VisitCountAggregateInputType = {
+    id?: true
+    url?: true
+    name?: true
+    email?: true
+    phone?: true
+    _all?: true
+  }
+
+  export type VisitAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which visit to aggregate.
+     */
+    where?: visitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of visits to fetch.
+     */
+    orderBy?: visitOrderByWithRelationInput | visitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: visitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` visits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` visits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned visits
+    **/
+    _count?: true | VisitCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VisitMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VisitMaxAggregateInputType
+  }
+
+  export type GetVisitAggregateType<T extends VisitAggregateArgs> = {
+        [P in keyof T & keyof AggregateVisit]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVisit[P]>
+      : GetScalarType<T[P], AggregateVisit[P]>
+  }
+
+
+
+
+  export type visitGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: visitWhereInput
+    orderBy?: visitOrderByWithAggregationInput | visitOrderByWithAggregationInput[]
+    by: VisitScalarFieldEnum[] | VisitScalarFieldEnum
+    having?: visitScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VisitCountAggregateInputType | true
+    _min?: VisitMinAggregateInputType
+    _max?: VisitMaxAggregateInputType
+  }
+
+  export type VisitGroupByOutputType = {
+    id: string
+    url: string
+    name: string
+    email: string
+    phone: string
+    _count: VisitCountAggregateOutputType | null
+    _min: VisitMinAggregateOutputType | null
+    _max: VisitMaxAggregateOutputType | null
+  }
+
+  type GetVisitGroupByPayload<T extends visitGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VisitGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VisitGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VisitGroupByOutputType[P]>
+            : GetScalarType<T[P], VisitGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type visitSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    url?: boolean
+    name?: boolean
+    email?: boolean
+    phone?: boolean
+  }, ExtArgs["result"]["visit"]>
+
+  export type visitSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    url?: boolean
+    name?: boolean
+    email?: boolean
+    phone?: boolean
+  }, ExtArgs["result"]["visit"]>
+
+  export type visitSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    url?: boolean
+    name?: boolean
+    email?: boolean
+    phone?: boolean
+  }, ExtArgs["result"]["visit"]>
+
+  export type visitSelectScalar = {
+    id?: boolean
+    url?: boolean
+    name?: boolean
+    email?: boolean
+    phone?: boolean
+  }
+
+  export type visitOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "url" | "name" | "email" | "phone", ExtArgs["result"]["visit"]>
+
+  export type $visitPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "visit"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      url: string
+      name: string
+      email: string
+      phone: string
+    }, ExtArgs["result"]["visit"]>
+    composites: {}
+  }
+
+  type visitGetPayload<S extends boolean | null | undefined | visitDefaultArgs> = $Result.GetResult<Prisma.$visitPayload, S>
+
+  type visitCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<visitFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VisitCountAggregateInputType | true
+    }
+
+  export interface visitDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['visit'], meta: { name: 'visit' } }
+    /**
+     * Find zero or one Visit that matches the filter.
+     * @param {visitFindUniqueArgs} args - Arguments to find a Visit
+     * @example
+     * // Get one Visit
+     * const visit = await prisma.visit.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends visitFindUniqueArgs>(args: SelectSubset<T, visitFindUniqueArgs<ExtArgs>>): Prisma__visitClient<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Visit that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {visitFindUniqueOrThrowArgs} args - Arguments to find a Visit
+     * @example
+     * // Get one Visit
+     * const visit = await prisma.visit.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends visitFindUniqueOrThrowArgs>(args: SelectSubset<T, visitFindUniqueOrThrowArgs<ExtArgs>>): Prisma__visitClient<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Visit that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {visitFindFirstArgs} args - Arguments to find a Visit
+     * @example
+     * // Get one Visit
+     * const visit = await prisma.visit.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends visitFindFirstArgs>(args?: SelectSubset<T, visitFindFirstArgs<ExtArgs>>): Prisma__visitClient<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Visit that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {visitFindFirstOrThrowArgs} args - Arguments to find a Visit
+     * @example
+     * // Get one Visit
+     * const visit = await prisma.visit.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends visitFindFirstOrThrowArgs>(args?: SelectSubset<T, visitFindFirstOrThrowArgs<ExtArgs>>): Prisma__visitClient<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Visits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {visitFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Visits
+     * const visits = await prisma.visit.findMany()
+     * 
+     * // Get first 10 Visits
+     * const visits = await prisma.visit.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const visitWithIdOnly = await prisma.visit.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends visitFindManyArgs>(args?: SelectSubset<T, visitFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Visit.
+     * @param {visitCreateArgs} args - Arguments to create a Visit.
+     * @example
+     * // Create one Visit
+     * const Visit = await prisma.visit.create({
+     *   data: {
+     *     // ... data to create a Visit
+     *   }
+     * })
+     * 
+     */
+    create<T extends visitCreateArgs>(args: SelectSubset<T, visitCreateArgs<ExtArgs>>): Prisma__visitClient<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Visits.
+     * @param {visitCreateManyArgs} args - Arguments to create many Visits.
+     * @example
+     * // Create many Visits
+     * const visit = await prisma.visit.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends visitCreateManyArgs>(args?: SelectSubset<T, visitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Visits and returns the data saved in the database.
+     * @param {visitCreateManyAndReturnArgs} args - Arguments to create many Visits.
+     * @example
+     * // Create many Visits
+     * const visit = await prisma.visit.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Visits and only return the `id`
+     * const visitWithIdOnly = await prisma.visit.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends visitCreateManyAndReturnArgs>(args?: SelectSubset<T, visitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Visit.
+     * @param {visitDeleteArgs} args - Arguments to delete one Visit.
+     * @example
+     * // Delete one Visit
+     * const Visit = await prisma.visit.delete({
+     *   where: {
+     *     // ... filter to delete one Visit
+     *   }
+     * })
+     * 
+     */
+    delete<T extends visitDeleteArgs>(args: SelectSubset<T, visitDeleteArgs<ExtArgs>>): Prisma__visitClient<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Visit.
+     * @param {visitUpdateArgs} args - Arguments to update one Visit.
+     * @example
+     * // Update one Visit
+     * const visit = await prisma.visit.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends visitUpdateArgs>(args: SelectSubset<T, visitUpdateArgs<ExtArgs>>): Prisma__visitClient<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Visits.
+     * @param {visitDeleteManyArgs} args - Arguments to filter Visits to delete.
+     * @example
+     * // Delete a few Visits
+     * const { count } = await prisma.visit.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends visitDeleteManyArgs>(args?: SelectSubset<T, visitDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Visits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {visitUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Visits
+     * const visit = await prisma.visit.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends visitUpdateManyArgs>(args: SelectSubset<T, visitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Visits and returns the data updated in the database.
+     * @param {visitUpdateManyAndReturnArgs} args - Arguments to update many Visits.
+     * @example
+     * // Update many Visits
+     * const visit = await prisma.visit.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Visits and only return the `id`
+     * const visitWithIdOnly = await prisma.visit.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends visitUpdateManyAndReturnArgs>(args: SelectSubset<T, visitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Visit.
+     * @param {visitUpsertArgs} args - Arguments to update or create a Visit.
+     * @example
+     * // Update or create a Visit
+     * const visit = await prisma.visit.upsert({
+     *   create: {
+     *     // ... data to create a Visit
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Visit we want to update
+     *   }
+     * })
+     */
+    upsert<T extends visitUpsertArgs>(args: SelectSubset<T, visitUpsertArgs<ExtArgs>>): Prisma__visitClient<$Result.GetResult<Prisma.$visitPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Visits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {visitCountArgs} args - Arguments to filter Visits to count.
+     * @example
+     * // Count the number of Visits
+     * const count = await prisma.visit.count({
+     *   where: {
+     *     // ... the filter for the Visits we want to count
+     *   }
+     * })
+    **/
+    count<T extends visitCountArgs>(
+      args?: Subset<T, visitCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VisitCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Visit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VisitAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VisitAggregateArgs>(args: Subset<T, VisitAggregateArgs>): Prisma.PrismaPromise<GetVisitAggregateType<T>>
+
+    /**
+     * Group by Visit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {visitGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends visitGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: visitGroupByArgs['orderBy'] }
+        : { orderBy?: visitGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, visitGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVisitGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the visit model
+   */
+  readonly fields: visitFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for visit.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__visitClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the visit model
+   */
+  interface visitFieldRefs {
+    readonly id: FieldRef<"visit", 'String'>
+    readonly url: FieldRef<"visit", 'String'>
+    readonly name: FieldRef<"visit", 'String'>
+    readonly email: FieldRef<"visit", 'String'>
+    readonly phone: FieldRef<"visit", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * visit findUnique
+   */
+  export type visitFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * Filter, which visit to fetch.
+     */
+    where: visitWhereUniqueInput
+  }
+
+  /**
+   * visit findUniqueOrThrow
+   */
+  export type visitFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * Filter, which visit to fetch.
+     */
+    where: visitWhereUniqueInput
+  }
+
+  /**
+   * visit findFirst
+   */
+  export type visitFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * Filter, which visit to fetch.
+     */
+    where?: visitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of visits to fetch.
+     */
+    orderBy?: visitOrderByWithRelationInput | visitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for visits.
+     */
+    cursor?: visitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` visits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` visits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of visits.
+     */
+    distinct?: VisitScalarFieldEnum | VisitScalarFieldEnum[]
+  }
+
+  /**
+   * visit findFirstOrThrow
+   */
+  export type visitFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * Filter, which visit to fetch.
+     */
+    where?: visitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of visits to fetch.
+     */
+    orderBy?: visitOrderByWithRelationInput | visitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for visits.
+     */
+    cursor?: visitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` visits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` visits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of visits.
+     */
+    distinct?: VisitScalarFieldEnum | VisitScalarFieldEnum[]
+  }
+
+  /**
+   * visit findMany
+   */
+  export type visitFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * Filter, which visits to fetch.
+     */
+    where?: visitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of visits to fetch.
+     */
+    orderBy?: visitOrderByWithRelationInput | visitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing visits.
+     */
+    cursor?: visitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` visits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` visits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of visits.
+     */
+    distinct?: VisitScalarFieldEnum | VisitScalarFieldEnum[]
+  }
+
+  /**
+   * visit create
+   */
+  export type visitCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * The data needed to create a visit.
+     */
+    data: XOR<visitCreateInput, visitUncheckedCreateInput>
+  }
+
+  /**
+   * visit createMany
+   */
+  export type visitCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many visits.
+     */
+    data: visitCreateManyInput | visitCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * visit createManyAndReturn
+   */
+  export type visitCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * The data used to create many visits.
+     */
+    data: visitCreateManyInput | visitCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * visit update
+   */
+  export type visitUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * The data needed to update a visit.
+     */
+    data: XOR<visitUpdateInput, visitUncheckedUpdateInput>
+    /**
+     * Choose, which visit to update.
+     */
+    where: visitWhereUniqueInput
+  }
+
+  /**
+   * visit updateMany
+   */
+  export type visitUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update visits.
+     */
+    data: XOR<visitUpdateManyMutationInput, visitUncheckedUpdateManyInput>
+    /**
+     * Filter which visits to update
+     */
+    where?: visitWhereInput
+    /**
+     * Limit how many visits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * visit updateManyAndReturn
+   */
+  export type visitUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * The data used to update visits.
+     */
+    data: XOR<visitUpdateManyMutationInput, visitUncheckedUpdateManyInput>
+    /**
+     * Filter which visits to update
+     */
+    where?: visitWhereInput
+    /**
+     * Limit how many visits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * visit upsert
+   */
+  export type visitUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * The filter to search for the visit to update in case it exists.
+     */
+    where: visitWhereUniqueInput
+    /**
+     * In case the visit found by the `where` argument doesn't exist, create a new visit with this data.
+     */
+    create: XOR<visitCreateInput, visitUncheckedCreateInput>
+    /**
+     * In case the visit was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<visitUpdateInput, visitUncheckedUpdateInput>
+  }
+
+  /**
+   * visit delete
+   */
+  export type visitDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+    /**
+     * Filter which visit to delete.
+     */
+    where: visitWhereUniqueInput
+  }
+
+  /**
+   * visit deleteMany
+   */
+  export type visitDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which visits to delete
+     */
+    where?: visitWhereInput
+    /**
+     * Limit how many visits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * visit without action
+   */
+  export type visitDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the visit
+     */
+    select?: visitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the visit
+     */
+    omit?: visitOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -24776,6 +25867,17 @@ export namespace Prisma {
   };
 
   export type AppointmentNotifScalarFieldEnum = (typeof AppointmentNotifScalarFieldEnum)[keyof typeof AppointmentNotifScalarFieldEnum]
+
+
+  export const VisitScalarFieldEnum: {
+    id: 'id',
+    url: 'url',
+    name: 'name',
+    email: 'email',
+    phone: 'phone'
+  };
+
+  export type VisitScalarFieldEnum = (typeof VisitScalarFieldEnum)[keyof typeof VisitScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -26424,6 +27526,58 @@ export namespace Prisma {
     message?: StringWithAggregatesFilter<"AppointmentNotif"> | string
     isRead?: BoolWithAggregatesFilter<"AppointmentNotif"> | boolean
     createAt?: DateTimeWithAggregatesFilter<"AppointmentNotif"> | Date | string
+  }
+
+  export type visitWhereInput = {
+    AND?: visitWhereInput | visitWhereInput[]
+    OR?: visitWhereInput[]
+    NOT?: visitWhereInput | visitWhereInput[]
+    id?: StringFilter<"visit"> | string
+    url?: StringFilter<"visit"> | string
+    name?: StringFilter<"visit"> | string
+    email?: StringFilter<"visit"> | string
+    phone?: StringFilter<"visit"> | string
+  }
+
+  export type visitOrderByWithRelationInput = {
+    id?: SortOrder
+    url?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+  }
+
+  export type visitWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: visitWhereInput | visitWhereInput[]
+    OR?: visitWhereInput[]
+    NOT?: visitWhereInput | visitWhereInput[]
+    url?: StringFilter<"visit"> | string
+    name?: StringFilter<"visit"> | string
+    email?: StringFilter<"visit"> | string
+    phone?: StringFilter<"visit"> | string
+  }, "id">
+
+  export type visitOrderByWithAggregationInput = {
+    id?: SortOrder
+    url?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    _count?: visitCountOrderByAggregateInput
+    _max?: visitMaxOrderByAggregateInput
+    _min?: visitMinOrderByAggregateInput
+  }
+
+  export type visitScalarWhereWithAggregatesInput = {
+    AND?: visitScalarWhereWithAggregatesInput | visitScalarWhereWithAggregatesInput[]
+    OR?: visitScalarWhereWithAggregatesInput[]
+    NOT?: visitScalarWhereWithAggregatesInput | visitScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"visit"> | string
+    url?: StringWithAggregatesFilter<"visit"> | string
+    name?: StringWithAggregatesFilter<"visit"> | string
+    email?: StringWithAggregatesFilter<"visit"> | string
+    phone?: StringWithAggregatesFilter<"visit"> | string
   }
 
   export type UserCreateInput = {
@@ -28075,6 +29229,62 @@ export namespace Prisma {
     createAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type visitCreateInput = {
+    id?: string
+    url: string
+    name: string
+    email: string
+    phone: string
+  }
+
+  export type visitUncheckedCreateInput = {
+    id?: string
+    url: string
+    name: string
+    email: string
+    phone: string
+  }
+
+  export type visitUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type visitUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type visitCreateManyInput = {
+    id?: string
+    url: string
+    name: string
+    email: string
+    phone: string
+  }
+
+  export type visitUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type visitUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    url?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -29252,6 +30462,30 @@ export namespace Prisma {
     message?: SortOrder
     isRead?: SortOrder
     createAt?: SortOrder
+  }
+
+  export type visitCountOrderByAggregateInput = {
+    id?: SortOrder
+    url?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+  }
+
+  export type visitMaxOrderByAggregateInput = {
+    id?: SortOrder
+    url?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+  }
+
+  export type visitMinOrderByAggregateInput = {
+    id?: SortOrder
+    url?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
   }
 
   export type StoreCreateNestedManyWithoutOwnerInput = {
