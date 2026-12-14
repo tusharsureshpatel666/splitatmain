@@ -6,7 +6,7 @@ import MobileItem from "./sidebar/MobileItem";
 const MainMobileFooter = () => {
   const route = useMobile();
   return (
-    <div className="fixed justify-between w-full bottom-0 z-40 flex items-center bg-white dark:bg-black lg:hidden  border">
+    <div className="fixed justify-between w-full bottom-0 z-40 flex items-center bg-white dark:bg-black lg:hidden  ">
       {route.map((route) => (
         <MobileItem
           key={route.href}

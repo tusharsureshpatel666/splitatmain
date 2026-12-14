@@ -266,13 +266,6 @@ export default async function StorePage({ params }: StorePageProps) {
               <ChatPartnerButton storeId={store?.id} />
             )}
 
-            {!isOwner && (
-              <Link href={`/storealso/audience/${storeId.id}`}>
-                <Button className="rounded-md" variant={"outline"}>
-                  <FaChartArea />
-                </Button>
-              </Link>
-            )}
           </div>
         </div>
       </div>

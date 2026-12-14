@@ -147,11 +147,11 @@ const handleSubmit = async (e: React.FormEvent) => {
       <DialogTrigger asChild>
         <Button className="w-full gap-2 py-5 text-sm font-medium shadow-sm transition-all hover:shadow-md">
           <FaPaperPlane className="h-4 w-4" />
-          Request Visit
+        <span className="md:flex "> Request Visit</span> 
         </Button>
       </DialogTrigger>
 
-      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-[440px]">
+      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-[540px]">
         {success ? (
           <div className="flex flex-col items-center px-6 py-12 text-center">
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-950">
@@ -163,7 +163,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               shortly to confirm your visit.
             </DialogDescription>
             <Button
-              className="mt-6 w-full"
+              className="mt-6 md:w-full"
               onClick={() => handleOpenChange(false)}
             >
               Done

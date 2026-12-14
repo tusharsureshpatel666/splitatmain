@@ -61,22 +61,12 @@ const Userbtn = () => {
             Store
           </DropdownMenuItem>
         </Link>
-        <Link href="/dashboard/appointment">
-          <DropdownMenuItem className="cursor-pointer flex items-center gap-2 hover:bg-accent hover:text-accent-foreground">
-            <Calendar className="w-5 h-5" />
-            Appointment
-          </DropdownMenuItem>
-        </Link>
+       
 
         {/* Theme Toggle */}
         <ModeToggle />
 
-        <Link href={"/dashboard/communitystore/Addcommunitystore"}>
-          <DropdownMenuItem className="cursor-pointer flex items-center gap-2 hover:bg-accent hover:text-accent-foreground">
-            <User2 className="w-5 h-5" />
-            Add As Owner
-          </DropdownMenuItem>
-        </Link>
+      
 
         <DropdownMenuSeparator />
 

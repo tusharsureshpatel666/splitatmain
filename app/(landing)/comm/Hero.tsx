@@ -21,10 +21,10 @@ export default function Hero() {
           </div>
 
           <h1 className="max-w-[660px] text-[clamp(3.2rem,6.6vw,6.1rem)] font-semibold leading-[.94] tracking-[-.085em]">
-            Great spaces.
+            Your shop.
             <br />
             <span className="relative inline-block">
-              Better <span className="relative z-10">together.</span>
+               Right where <span className="relative z-10">People walk.</span>
               <span className="absolute bottom-[5%] left-0 -z-0 h-[23%] w-full -rotate-1 rounded-sm bg-purple-500" />
             </span>
           </h1>

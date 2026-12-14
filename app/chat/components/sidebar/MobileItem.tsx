@@ -23,7 +23,7 @@ const MobileItem = ({ href, icon: Icon, onClick, label }: Props) => {
       <motion.div
         initial={false}
         animate={{
-          backgroundColor: active ? "#2563eb" : "transparent",
+          backgroundColor: active ? "#8400ff" : "transparent",
         }}
         transition={{ duration: 0.3 }}
         className={clsx("group flex items-center justify-center p-3 ")}

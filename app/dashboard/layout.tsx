@@ -2,9 +2,8 @@ import { ReactNode } from "react";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import DashNav from "./components/DashNav";
-import { LocationProvider } from "./store/[id]/components/LoactionProvider";
-import { ApolloProvider } from "@apollo/client/react";
-import { client } from "@/lib/apollo-client";
+
+
 import Providers from "./components/provider";
 import MainMobileFooter from "../chat/components/MainMobileFooter";
 
