@@ -1,20 +1,26 @@
+
 "use client";
 
 import React, { useState } from "react";
-import clsx from "clsx";
 import { Users, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
 
 type Props = {
   peopleDesc: string;
-  maxLines?: number;
 };
 
-const PeopleDesc = ({ peopleDesc, maxLines = 3 }: Props) => {
+const PeopleDesc = ({ peopleDesc }: Props) => {
   const [expanded, setExpanded] = useState(false);
 
   if (!peopleDesc?.trim()) return null;
 
-  const isLong = peopleDesc.trim().length > 120;
+  const description = `Finding for ${peopleDesc.trim()}`;
+  const words = description.split(/\s+/);
+  const isLong = words.length > 50;
+
+  const visibleDescription =
+    expanded || !isLong
+      ? description
+      : words.slice(0, 50).join(" ") + "...";
 
   return (
     <section className="w-full overflow-hidden rounded-2xl border border-gray-200/80 bg-white dark:border-white/[0.08] dark:bg-[#111116]">
@@ -45,14 +51,9 @@ const PeopleDesc = ({ peopleDesc, maxLines = 3 }: Props) => {
           </span>
         </div>
 
-        <div
-          className={clsx(
-            "whitespace-pre-line break-words text-sm leading-7 text-gray-600 dark:text-gray-300",
-            !expanded && isLong && "line-clamp-[" + maxLines + "]",
-          )}
-        >
-          {`Finding for ${peopleDesc.trim()}`}
-        </div>
+        <p className="whitespace-pre-line break-words text-sm leading-7 text-gray-600 dark:text-gray-300">
+          {visibleDescription}
+        </p>
 
         {isLong && (
           <button
@@ -63,7 +64,7 @@ const PeopleDesc = ({ peopleDesc, maxLines = 3 }: Props) => {
           >
             {expanded ? (
               <>
-                Show less
+                Read less
                 <ChevronUp size={16} />
               </>
             ) : (

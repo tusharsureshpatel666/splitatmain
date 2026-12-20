@@ -32,13 +32,13 @@ export default function StoreCard({ store }: StoreCardProps) {
 
       {/* 📄 Text below image */}
       <div className="mt-3 space-y-1">
-        <h3 className="md:text-sm text-xs dark:text-white font-semibold text-gray-800">
+        <h3 className="md:text-xs text-xs dark:text-white font-semibold text-gray-800">
           {store.title}
         </h3>
 
-        <p className="md:text-sm text-xs font-medium dark:text-white text-gray-900">
+        <p className="md:text-xs text-xs font-medium dark:text-white text-gray-900">
           ₹{store.priceInr}
-          <span className="text-gray-500"> / month</span>
+          <span className="text-gray-500">/month</span>
         </p>
       </div>
     </Link>

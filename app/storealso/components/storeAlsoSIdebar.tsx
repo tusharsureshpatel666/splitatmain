@@ -47,14 +47,14 @@ const StorealsoSidebar = () => {
           </Link>
 
           <Link
-            href={`/storealso/Competition/${id}`}
+            href={`/storealso/competition/${id}`}
             className={`group flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all relative ${
-              isActive("/storealso/Competition")
+              isActive("/storealso/competition")
                 ? "bg-gray-100 dark:bg-gray-800 font-semibold"
                 : "hover:bg-gray-100 dark:hover:bg-gray-800"
             }`}
           >
-            {isActive("/storealso/Competition") && (
+            {isActive("/storealso/competition") && (
               <span className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 bg-black dark:bg-white rounded-r-full"></span>
             )}
 

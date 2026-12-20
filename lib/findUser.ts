@@ -12,6 +12,7 @@ export const findUserById = async (userId: string) => {
       id: userId,
     },
   });
+  
 
   if (!user) {
     throw new Error("User not found");

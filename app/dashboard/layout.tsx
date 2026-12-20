@@ -6,6 +6,7 @@ import DashNav from "./components/DashNav";
 
 import Providers from "./components/provider";
 import MainMobileFooter from "../chat/components/MainMobileFooter";
+import Footer from "./store/[id]/components/Footer";
 
 interface DashboardLayoutProps {
   children: ReactNode;
@@ -28,6 +29,8 @@ export default async function DashboardLayout({
       <div className="max-w-7xl px-3 md:px-4  py-4 min-h-[90vh]  flex justify-center  mx-auto ">
         <Providers>{children}</Providers>
       </div>
+      
+      
       <MainMobileFooter />
     </div>
   );

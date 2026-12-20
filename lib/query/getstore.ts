@@ -22,6 +22,7 @@ export async function getStoreById(id: string) {
       storeSize: true,
 
       priceInr: true,
+      storeArea:true,
 
       bannerImageUrl: true,
       latitude: true,

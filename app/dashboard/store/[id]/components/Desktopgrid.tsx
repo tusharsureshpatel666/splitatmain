@@ -52,7 +52,7 @@ export function DesktopImageGrid({ banner, images }: DesktopImageGridProps) {
                 alt="Main commercial property view"
                 fill
                 priority
-                quality={90}
+                quality={100}
                 sizes="(max-width: 1024px) 50vw, 45vw"
                 className="
                   object-cover
@@ -98,7 +98,7 @@ export function DesktopImageGrid({ banner, images }: DesktopImageGridProps) {
                     src={image}
                     alt={`Commercial property photo ${i + 2}`}
                     fill
-                    quality={85}
+                    quality={75}
                     sizes="(max-width: 1024px) 25vw, 23vw"
                     className="
                       object-cover

@@ -22,6 +22,7 @@ import toast from "react-hot-toast";
 import imageCompression from "browser-image-compression";
 import TrueVideo from "./form-steps/trueVideo";
 import PhoneVerify from "@/app/components/PhoneVerify";
+import StoreSizeInput from "./form-steps/Storesize";
 
 const AddFormStore = () => {
   const router = useRouter();
@@ -49,6 +50,7 @@ const AddFormStore = () => {
   const [peopleDesc, setPeopleDesc] = useState("");
   const [bussinessType, setBussinessType] = useState("");
   const [price, setPrice] = useState("2000");
+  const [storeSize, setStoreSize] = useState();
 
   // images
   const [bannerImage, setBannerImage] = useState<File | null>(null);
@@ -87,7 +89,8 @@ const AddFormStore = () => {
     // (sStep === 6 && bussinessType !== "") ||
     (sStep === 6 && desc !== "") ||
     (sStep === 7 && peopleDesc !== "") ||
-    sStep > 8;
+    (sStep === 8 && storeSize !== 0) ||
+    sStep > 9;
 
   const handleNext = () => {
     if (!isStepValid) {
@@ -147,6 +150,7 @@ const AddFormStore = () => {
         city,
         state,
         address,
+        storeArea:storeSize ,
 
         pin,
 
@@ -208,6 +212,8 @@ const AddFormStore = () => {
         />
       )}
 
+      
+
       {sStep == 4 && (
         <StepImage
           bannerImage={bannerImage}
@@ -235,7 +241,16 @@ const AddFormStore = () => {
         />
       )}
 
-      {sStep == 8 && (
+        {sStep == 8 && (
+        <StoreSizeInput
+        StoreSize={storeSize}
+        setStoreSize={setStoreSize}
+          
+        />
+      )}
+     
+
+      {sStep == 9 && (
         <div className="text-center space-y-6 flex flex-col items-center justify-center">
           {/* Large Responsive Image */}
           <div className="w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">

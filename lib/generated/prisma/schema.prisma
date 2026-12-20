@@ -81,8 +81,9 @@ model Store {
   NearbyLandMark String?
   areaLocality   String?
   fullAddress    String
+  storeArea      String?
 
-  storeSize String
+  storeSize String?
 
   videoUrl String?
 

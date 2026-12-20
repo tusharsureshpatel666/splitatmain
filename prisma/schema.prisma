@@ -22,50 +22,39 @@ enum ShareMode {
   Regular
 }
 
-
-
 model User {
-  id            String   @id @default(uuid())
-  name          String?
-  email         String?  @unique
-  image         String?
+  id    String  @id @default(uuid())
+  name  String?
+  email String? @unique
+  image String?
 
   phone         String? @unique
-  phoneVerified Boolean  @default(false)
-  
+  phoneVerified Boolean @default(false)
 
-  createdAt     DateTime @default(now())
+  createdAt DateTime @default(now())
 
-  stores        Store[]      @relation("OwerStores")
-  likedStores   StoreLike[]
-  
-  notification Notification[]
+  stores      Store[]     @relation("OwerStores")
+  likedStores StoreLike[]
+
+  notification      Notification[]
   userBussinessType String?
 
-  
-  messages      Message[]
-  buyer    Conversation[]
-  UserPresence UserPresence[]
-  Agreement Agreement[]
-  TourNotification TourNotification[]
-  Appointment Appointment[]
+  messages          Message[]
+  buyer             Conversation[]
+  UserPresence      UserPresence[]
+  Agreement         Agreement[]
+  TourNotification  TourNotification[]
+  Appointment       Appointment[]
   AppointmentNotfic AppointmentNotif[]
-
-  
- 
- 
-
-  
 }
 
 model Otp {
-  id         String   @id @default(cuid())
-  phone      String
-  code       String
-  expiresAt  DateTime
-  createdAt  DateTime @default(now())
+  id        String   @id @default(cuid())
+  phone     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
 }
-
 
 // ==========================
 // CONVERSATION
@@ -79,110 +68,101 @@ model Otp {
 // STORE
 // ==========================
 model Store {
-  id              String      @id @default(uuid())
+  id String @id @default(uuid())
 
-  ownerId         String
-  owner           User        @relation("OwerStores", fields: [ownerId], references: [id])
+  ownerId String
+  owner   User   @relation("OwerStores", fields: [ownerId], references: [id])
 
-  title           String
-  desc            String
-  peopleDesc      String
+  title          String
+  desc           String
+  peopleDesc     String
   flatno         String?
-  streetAddress String?
-  NearbyLandMark  String?
-  areaLocality String?
-  fullAddress String
-  
+  streetAddress  String?
+  NearbyLandMark String?
+  areaLocality   String?
+  fullAddress    String
+  storeArea      String?
 
+  storeSize String?
 
-  storeSize       String
-  
-  videoUrl        String?
+  videoUrl String?
 
-  country         String?
-  state           String?
-  city            String?
-  pin             String?
-  
+  country String?
+  state   String?
+  city    String?
+  pin     String?
 
-  latitude        Float?
-  longitude       Float?
+  latitude  Float?
+  longitude Float?
 
-  bannerImageUrl  String?
-  images          StoreImage[]
+  bannerImageUrl String?
+  images         StoreImage[]
 
-  priceInr        Int
+  priceInr Int
 
-  
+  likes StoreLike[]
 
-  likes           StoreLike[]
-
-  store        Conversation[]
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
-  Agreement Agreement[]
-  rentedout Boolean? @default(false)
+  store       Conversation[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  Agreement   Agreement[]
+  rentedout   Boolean?       @default(false)
   Appointment Appointment[]
 }
 
 model CommunityStore {
-  id              String      @id @default(uuid())
+  id String @id @default(uuid())
 
-  ownerId         String
- 
+  ownerId String
 
-  title           String
-  desc            String
-  peopleDesc      String
+  title      String
+  desc       String
+  peopleDesc String
 
-   videoUrl        String?
+  videoUrl String?
 
-    flatno         String?
-    
-  streetAddress String?
-  NearbyLandMark  String?
-  areaLocality String?
-  fullAddress String
+  flatno String?
 
-  storeSize       String
-  businessType    String
+  streetAddress  String?
+  NearbyLandMark String?
+  areaLocality   String?
+  fullAddress    String
 
-  country         String
-  state           String
-  city            String
-  pin             String
+  storeSize    String
+  businessType String
 
-  latitude        Float?
-  longitude       Float?
+  country String
+  state   String
+  city    String
+  pin     String
 
-  bannerImageUrl  String?
-  images          CommunityImage[]
+  latitude  Float?
+  longitude Float?
 
-  priceInr        Int
+  bannerImageUrl String?
+  images         CommunityImage[]
+
+  priceInr Int
 
   // shareMode removed for now (can be added later)
 
-  startTime       String?
-  endTime         String?
-  days            String[]
-  sqft            Int?
-  dayOrNight      String?
+  startTime  String?
+  endTime    String?
+  days       String[]
+  sqft       Int?
+  dayOrNight String?
 
-  
-
-  createdAt       DateTime    @default(now())
-  updatedAt       DateTime    @updatedAt
-
-
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model CommunityImage {
-  id        String   @id @default(cuid())
-  storeId   String
-  communitystore CommunityStore    @relation(fields: [storeId], references: [id], onDelete: Cascade)
-  url       String
-  order     Int      @default(0)
-  createdAt DateTime @default(now())
+  id             String         @id @default(cuid())
+  storeId        String
+  communitystore CommunityStore @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  url            String
+  order          Int            @default(0)
+  createdAt      DateTime       @default(now())
 
   @@index([storeId])
 }
@@ -205,12 +185,12 @@ model StoreImage {
 // STORE LIKE
 // ==========================
 model StoreLike {
-  id        String   @id @default(uuid())
-  userId    String
-  storeId   String
+  id      String @id @default(uuid())
+  userId  String
+  storeId String
 
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
 
   createdAt DateTime @default(now())
 
@@ -222,18 +202,15 @@ model Conversation {
   id String @id @default(uuid())
 
   storeId String
-  store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  store   Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
 
   buyerId String
-  buyer User @relation(fields: [buyerId], references: [id])
-  
+  buyer   User   @relation(fields: [buyerId], references: [id])
 
-  
-
-  createdAt DateTime @default(now())
+  createdAt     DateTime @default(now())
   lastMessageAt DateTime @default(now())
 
-  messages Message[]
+  messages     Message[]
   notification Notification[]
   UserPresence UserPresence[]
 
@@ -242,139 +219,127 @@ model Conversation {
   @@index([storeId])
 }
 
-
 model Message {
-  id             String        @id @default(uuid())
+  id String @id @default(uuid())
 
   conversationId String
   conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
 
-  senderId       String
-  sender         User          @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  senderId String
+  sender   User   @relation(fields: [senderId], references: [id], onDelete: Cascade)
 
-  text           String
-  seen           Boolean       @default(false)
+  text String
+  seen Boolean @default(false)
 
-  createdAt      DateTime      @default(now())
+  createdAt DateTime @default(now())
 
   @@index([conversationId])
   @@index([senderId])
 }
 
 model Notification {
-  id             String   @id @default(uuid())
-  userId         String
-  user           User     @relation(fields: [userId], references: [id])
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
 
   conversationId String
   conversation   Conversation @relation(fields: [conversationId], references: [id])
 
-  message        String
-  isRead         Boolean  @default(false)
+  message String
+  isRead  Boolean @default(false)
 
-  createdAt      DateTime @default(now())
+  createdAt DateTime @default(now())
 
   @@index([userId])
   @@index([conversationId])
 }
+
 model TourNotification {
-  id        String   @id @default(cuid())
+  id        String  @id @default(cuid())
   userId    String
   message   String
-  read      Boolean  @default(false)
+  read      Boolean @default(false)
   userImage String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user      User     @relation(fields: [userId], references: [id])
+  user User @relation(fields: [userId], references: [id])
 }
 
 model UserPresence {
-  userId         String @id
-  user   User @relation(fields: [userId], references: [id])
+  userId         String        @id
+  user           User          @relation(fields: [userId], references: [id])
   conversationId String?
-  conversation Conversation? @relation(fields: [conversationId], references: [id])
-  updatedAt      DateTime @updatedAt
+  conversation   Conversation? @relation(fields: [conversationId], references: [id])
+  updatedAt      DateTime      @updatedAt
 }
-model Agreement{
-  id String @id
-  userid String
-  user User @relation(fields: [userid], references: [id])
-  storeid String 
-  store Store @relation(fields: [storeid], references: [id])
-  ownerName String
-  tenantName String
-  price String
-  shareMode       ShareMode
-  startTime       String?
-  endTime         String?
-  days            String[]
-  sqft            Int?
-  dayOrNight      String?
+
+model Agreement {
+  id             String    @id
+  userid         String
+  user           User      @relation(fields: [userid], references: [id])
+  storeid        String
+  store          Store     @relation(fields: [storeid], references: [id])
+  ownerName      String
+  tenantName     String
+  price          String
+  shareMode      ShareMode
+  startTime      String?
+  endTime        String?
+  days           String[]
+  sqft           Int?
+  dayOrNight     String?
   flatno         String
-  streetAddress String
-  NearbyLandMark  String
-  areaLocality String
-  country         String
-  state           String
-  city            String
-  pin             String
-  bussinessType   String
-  
+  streetAddress  String
+  NearbyLandMark String
+  areaLocality   String
+  country        String
+  state          String
+  city           String
+  pin            String
+  bussinessType  String
 }
 
 model StoreAnlyalic {
-  id String @id
-  lat String
-  log String
+  id            String @id
+  lat           String
+  log           String
   userBussiness String
-  earning String
-  audience String
-  compitation String
-  FootStep String
-  
-
-   
-
-
+  earning       String
+  audience      String
+  compitation   String
+  FootStep      String
 }
 
-
 model BusinessTypeCache {
-  id           String   @id @default(cuid())  
-  
+  id String @id @default(cuid())
+
   businessType String   @unique
   places       Json
   createdAt    DateTime @default(now())
 }
 
-model Tour{
-  id String @id @default(uuid())
-  userId String
-  storeId String
-  fullname String 
-  email String
-  phone String
-  message String
-
+model Tour {
+  id       String @id @default(uuid())
+  userId   String
+  storeId  String
+  fullname String
+  email    String
+  phone    String
+  message  String
 }
 
-
-
-
 model Blog {
-  id          String   @id @default(uuid())
-  title       String
-  slug        String   @unique
-  content     String   // full blog content (HTML or Markdown)
-  excerpt     String?  // short summary for listing page
-  imageSrc    String?
-  
-  
+  id       String  @id @default(uuid())
+  title    String
+  slug     String  @unique
+  content  String // full blog content (HTML or Markdown)
+  excerpt  String? // short summary for listing page
+  imageSrc String?
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 enum AppointmentStatus {
@@ -385,52 +350,44 @@ enum AppointmentStatus {
 }
 
 model Appointment {
-    id String @id @default(uuid())
-    name String
-    phoneNumber String
+  id          String @id @default(uuid())
+  name        String
+  phoneNumber String
 
-    userId String
-    user User @relation(fields: [userId], references: [id])
-    storeId String
-    store Store @relation(fields: [storeId], references: [id])
-    Date DateTime @default(now())
-    selectTime String
-    UserPhoto String
-    
- 
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  storeId    String
+  store      Store    @relation(fields: [storeId], references: [id])
+  Date       DateTime @default(now())
+  selectTime String
+  UserPhoto  String
 
-    status AppointmentStatus @default(PENDING)
+  status AppointmentStatus @default(PENDING)
 
-    createdat DateTime @default(now())
-    
-    notification AppointmentNotif[]
-  
-    
+  createdat DateTime @default(now())
 
+  notification AppointmentNotif[]
 }
 
 model AppointmentNotif {
   id String @id @default(uuid())
-  
+
   appoimentId String
-  appointment Appointment @relation(fields: [appoimentId], references: [id],  onDelete: Cascade)
+  appointment Appointment @relation(fields: [appoimentId], references: [id], onDelete: Cascade)
 
   receiverId String
-  receiver User @relation(fields: [receiverId], references: [id])
+  receiver   User   @relation(fields: [receiverId], references: [id])
 
-  title String
+  title    String
   message  String
-  isRead Boolean
+  isRead   Boolean
   createAt DateTime @default(now())
-  
 }
 
-
-model visit{
-  id String @id @default(uuid())
-  url String
-  name String
+model visit {
+  id    String @id @default(uuid())
+  url   String
+  name  String
   email String
   phone String
-  
 }

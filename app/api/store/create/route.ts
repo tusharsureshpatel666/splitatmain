@@ -33,6 +33,7 @@ export async function POST(req: Request) {
       city,
       pin,
       address,
+      storeArea,
 
       peopleDesc,
       storeSize,
@@ -93,6 +94,7 @@ export async function POST(req: Request) {
         desc,
         peopleDesc,
         storeSize,
+        storeArea,
 
         country,
         state,

@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 
-import {  Plus } from "lucide-react";
+import {  MessageCircle, Plus } from "lucide-react";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -43,7 +43,20 @@ const DashNav = () => {
           </Button>
         </Link>
 
-      
+      <Link href={"/chat/conversation"}>
+          <Button
+            className="relative rounded-md px-5 py-5"
+            variant={"secondary"}
+          >
+            <MessageCircle className="w-5 h-5" />
+            <span className="hidden lg:flex">Message</span>
+            {/* {count > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 py-0.5 rounded-full min-w-[18px] text-center">
+                {count}
+              </span>
+            )} */}
+          </Button>
+        </Link>
         
 
         <Userbtn />

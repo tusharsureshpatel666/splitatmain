@@ -8,16 +8,24 @@ const metrics = [
 export default function TrustStrip() {
   return (
     <section className="border-y border-black/[.07] bg-purple-500">
-      <div className="container-shell grid grid-cols-2 divide-x divide-y divide-white sm:grid-cols-4 sm:divide-y-0">
+      <div className="container-shell grid grid-cols-2 lg:grid-cols-4">
         {metrics.map((item) => (
           <div
             key={item.label}
-            className="px-4 py-6 first:pl-0 sm:px-7 sm:py-7"
+            className={[
+              "border-white/40 px-4 py-6 text-center sm:px-6 sm:py-8",
+              // 2-column layout (mobile + tablet): vertical line after left column, horizontal line under first row
+              "[&:nth-child(odd)]:border-r [&:nth-child(-n+2)]:border-b",
+              // 4-column layout (desktop): line after every item except the last, no row line
+              "lg:border-r lg:last:border-r-0 lg:[&:nth-child(-n+2)]:border-b-0",
+              // left-align on desktop, flush with the container edge
+              "lg:text-left lg:first:pl-0",
+            ].join(" ")}
           >
-            <p className="text-2xl font-semibold text-white tracking-[-.06em] sm:text-3xl">
+            <p className="text-2xl font-semibold tracking-[-.06em] text-white sm:text-3xl lg:text-4xl">
               {item.value}
             </p>
-            <p className="mt-1.5 text-[11px] text-white sm:text-xs">
+            <p className="mt-1.5 text-xs text-white/90 sm:text-sm">
               {item.label}
             </p>
           </div>

@@ -1,17 +1,18 @@
+
 import { ApolloServer } from "@apollo/server";
 import { startServerAndCreateNextHandler } from "@as-integrations/next";
 import prisma from "@/lib/prisma";
 
 const typeDefs = `#graphql
- enum ShareMode {
-  HOURS_BY_HOURS
-  DAYS_BY_DAYS
-  SPLIT_STORE
-  DAY_OR_NIGHT
-  Weekend
-  Regular
-}
 
+  enum ShareMode {
+    HOURS_BY_HOURS
+    DAYS_BY_DAYS
+    SPLIT_STORE
+    DAY_OR_NIGHT
+    Weekend
+    Regular
+  }
 
   type Store {
     id: ID!
@@ -24,7 +25,7 @@ const typeDefs = `#graphql
     state: String!
     city: String!
     pin: String!
-    
+
     latitude: Float
     longitude: Float
     bannerImageUrl: String
@@ -40,25 +41,47 @@ const typeDefs = `#graphql
   }
 
   type Query {
-    stores: [Store!]!
+    stores(storeType: String): [Store!]!
     store(id: ID!): Store
-    
-
   }
 `;
 
 const resolvers = {
   Query: {
-    stores: async () => {
-      return prisma.store.findMany();
-    },
+    // ==================================
+    // GET ALL STORES OR FILTER BY TYPE
+    // ==================================
 
-    store: async (_: any, args: { id: string }) => {
-      return prisma.store.findUnique({
-        where: { id: args.id },
+    stores: async (
+      _: unknown,
+      args: { storeType?: string | null }
+    ) => {
+      return prisma.store.findMany({
+        where: args.storeType
+          ? {
+              storeSize: args.storeType,
+            }
+          : {},
+        orderBy: {
+          createdAt: "desc",
+        },
       });
     },
-   
+
+    // ==================================
+    // GET SINGLE STORE
+    // ==================================
+
+    store: async (
+      _: unknown,
+      args: { id: string }
+    ) => {
+      return prisma.store.findUnique({
+        where: {
+          id: args.id,
+        },
+      });
+    },
   },
 };
 

@@ -38,6 +38,14 @@ export const useMobile = () => {
         icon: IoAdd,
         active: pathName === "/dashboard/addstore",
       },
+          {
+        label: "Message",
+        href: "/chat/conversation",
+
+        icon: IoChatboxEllipsesOutline,
+        active: pathName === "/chat/conversation",
+      },
+
   
       {
         label: "Your Store",

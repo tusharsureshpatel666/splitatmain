@@ -5320,6 +5320,7 @@ export namespace Prisma {
     NearbyLandMark: string | null
     areaLocality: string | null
     fullAddress: string | null
+    storeArea: string | null
     storeSize: string | null
     videoUrl: string | null
     country: string | null
@@ -5346,6 +5347,7 @@ export namespace Prisma {
     NearbyLandMark: string | null
     areaLocality: string | null
     fullAddress: string | null
+    storeArea: string | null
     storeSize: string | null
     videoUrl: string | null
     country: string | null
@@ -5372,6 +5374,7 @@ export namespace Prisma {
     NearbyLandMark: number
     areaLocality: number
     fullAddress: number
+    storeArea: number
     storeSize: number
     videoUrl: number
     country: number
@@ -5412,6 +5415,7 @@ export namespace Prisma {
     NearbyLandMark?: true
     areaLocality?: true
     fullAddress?: true
+    storeArea?: true
     storeSize?: true
     videoUrl?: true
     country?: true
@@ -5438,6 +5442,7 @@ export namespace Prisma {
     NearbyLandMark?: true
     areaLocality?: true
     fullAddress?: true
+    storeArea?: true
     storeSize?: true
     videoUrl?: true
     country?: true
@@ -5464,6 +5469,7 @@ export namespace Prisma {
     NearbyLandMark?: true
     areaLocality?: true
     fullAddress?: true
+    storeArea?: true
     storeSize?: true
     videoUrl?: true
     country?: true
@@ -5577,7 +5583,8 @@ export namespace Prisma {
     NearbyLandMark: string | null
     areaLocality: string | null
     fullAddress: string
-    storeSize: string
+    storeArea: string | null
+    storeSize: string | null
     videoUrl: string | null
     country: string | null
     state: string | null
@@ -5622,6 +5629,7 @@ export namespace Prisma {
     NearbyLandMark?: boolean
     areaLocality?: boolean
     fullAddress?: boolean
+    storeArea?: boolean
     storeSize?: boolean
     videoUrl?: boolean
     country?: boolean
@@ -5655,6 +5663,7 @@ export namespace Prisma {
     NearbyLandMark?: boolean
     areaLocality?: boolean
     fullAddress?: boolean
+    storeArea?: boolean
     storeSize?: boolean
     videoUrl?: boolean
     country?: boolean
@@ -5682,6 +5691,7 @@ export namespace Prisma {
     NearbyLandMark?: boolean
     areaLocality?: boolean
     fullAddress?: boolean
+    storeArea?: boolean
     storeSize?: boolean
     videoUrl?: boolean
     country?: boolean
@@ -5709,6 +5719,7 @@ export namespace Prisma {
     NearbyLandMark?: boolean
     areaLocality?: boolean
     fullAddress?: boolean
+    storeArea?: boolean
     storeSize?: boolean
     videoUrl?: boolean
     country?: boolean
@@ -5724,7 +5735,7 @@ export namespace Prisma {
     rentedout?: boolean
   }
 
-  export type StoreOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ownerId" | "title" | "desc" | "peopleDesc" | "flatno" | "streetAddress" | "NearbyLandMark" | "areaLocality" | "fullAddress" | "storeSize" | "videoUrl" | "country" | "state" | "city" | "pin" | "latitude" | "longitude" | "bannerImageUrl" | "priceInr" | "createdAt" | "updatedAt" | "rentedout", ExtArgs["result"]["store"]>
+  export type StoreOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ownerId" | "title" | "desc" | "peopleDesc" | "flatno" | "streetAddress" | "NearbyLandMark" | "areaLocality" | "fullAddress" | "storeArea" | "storeSize" | "videoUrl" | "country" | "state" | "city" | "pin" | "latitude" | "longitude" | "bannerImageUrl" | "priceInr" | "createdAt" | "updatedAt" | "rentedout", ExtArgs["result"]["store"]>
   export type StoreInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     owner?: boolean | UserDefaultArgs<ExtArgs>
     images?: boolean | Store$imagesArgs<ExtArgs>
@@ -5762,7 +5773,8 @@ export namespace Prisma {
       NearbyLandMark: string | null
       areaLocality: string | null
       fullAddress: string
-      storeSize: string
+      storeArea: string | null
+      storeSize: string | null
       videoUrl: string | null
       country: string | null
       state: string | null
@@ -6214,6 +6226,7 @@ export namespace Prisma {
     readonly NearbyLandMark: FieldRef<"Store", 'String'>
     readonly areaLocality: FieldRef<"Store", 'String'>
     readonly fullAddress: FieldRef<"Store", 'String'>
+    readonly storeArea: FieldRef<"Store", 'String'>
     readonly storeSize: FieldRef<"Store", 'String'>
     readonly videoUrl: FieldRef<"Store", 'String'>
     readonly country: FieldRef<"Store", 'String'>
@@ -25621,6 +25634,7 @@ export namespace Prisma {
     NearbyLandMark: 'NearbyLandMark',
     areaLocality: 'areaLocality',
     fullAddress: 'fullAddress',
+    storeArea: 'storeArea',
     storeSize: 'storeSize',
     videoUrl: 'videoUrl',
     country: 'country',
@@ -26196,7 +26210,8 @@ export namespace Prisma {
     NearbyLandMark?: StringNullableFilter<"Store"> | string | null
     areaLocality?: StringNullableFilter<"Store"> | string | null
     fullAddress?: StringFilter<"Store"> | string
-    storeSize?: StringFilter<"Store"> | string
+    storeArea?: StringNullableFilter<"Store"> | string | null
+    storeSize?: StringNullableFilter<"Store"> | string | null
     videoUrl?: StringNullableFilter<"Store"> | string | null
     country?: StringNullableFilter<"Store"> | string | null
     state?: StringNullableFilter<"Store"> | string | null
@@ -26228,7 +26243,8 @@ export namespace Prisma {
     NearbyLandMark?: SortOrderInput | SortOrder
     areaLocality?: SortOrderInput | SortOrder
     fullAddress?: SortOrder
-    storeSize?: SortOrder
+    storeArea?: SortOrderInput | SortOrder
+    storeSize?: SortOrderInput | SortOrder
     videoUrl?: SortOrderInput | SortOrder
     country?: SortOrderInput | SortOrder
     state?: SortOrderInput | SortOrder
@@ -26263,7 +26279,8 @@ export namespace Prisma {
     NearbyLandMark?: StringNullableFilter<"Store"> | string | null
     areaLocality?: StringNullableFilter<"Store"> | string | null
     fullAddress?: StringFilter<"Store"> | string
-    storeSize?: StringFilter<"Store"> | string
+    storeArea?: StringNullableFilter<"Store"> | string | null
+    storeSize?: StringNullableFilter<"Store"> | string | null
     videoUrl?: StringNullableFilter<"Store"> | string | null
     country?: StringNullableFilter<"Store"> | string | null
     state?: StringNullableFilter<"Store"> | string | null
@@ -26295,7 +26312,8 @@ export namespace Prisma {
     NearbyLandMark?: SortOrderInput | SortOrder
     areaLocality?: SortOrderInput | SortOrder
     fullAddress?: SortOrder
-    storeSize?: SortOrder
+    storeArea?: SortOrderInput | SortOrder
+    storeSize?: SortOrderInput | SortOrder
     videoUrl?: SortOrderInput | SortOrder
     country?: SortOrderInput | SortOrder
     state?: SortOrderInput | SortOrder
@@ -26329,7 +26347,8 @@ export namespace Prisma {
     NearbyLandMark?: StringNullableWithAggregatesFilter<"Store"> | string | null
     areaLocality?: StringNullableWithAggregatesFilter<"Store"> | string | null
     fullAddress?: StringWithAggregatesFilter<"Store"> | string
-    storeSize?: StringWithAggregatesFilter<"Store"> | string
+    storeArea?: StringNullableWithAggregatesFilter<"Store"> | string | null
+    storeSize?: StringNullableWithAggregatesFilter<"Store"> | string | null
     videoUrl?: StringNullableWithAggregatesFilter<"Store"> | string | null
     country?: StringNullableWithAggregatesFilter<"Store"> | string | null
     state?: StringNullableWithAggregatesFilter<"Store"> | string | null
@@ -27763,7 +27782,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -27795,7 +27815,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -27825,7 +27846,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -27857,7 +27879,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -27888,7 +27911,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -27913,7 +27937,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -27939,7 +27964,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -29604,6 +29630,7 @@ export namespace Prisma {
     NearbyLandMark?: SortOrder
     areaLocality?: SortOrder
     fullAddress?: SortOrder
+    storeArea?: SortOrder
     storeSize?: SortOrder
     videoUrl?: SortOrder
     country?: SortOrder
@@ -29636,6 +29663,7 @@ export namespace Prisma {
     NearbyLandMark?: SortOrder
     areaLocality?: SortOrder
     fullAddress?: SortOrder
+    storeArea?: SortOrder
     storeSize?: SortOrder
     videoUrl?: SortOrder
     country?: SortOrder
@@ -29662,6 +29690,7 @@ export namespace Prisma {
     NearbyLandMark?: SortOrder
     areaLocality?: SortOrder
     fullAddress?: SortOrder
+    storeArea?: SortOrder
     storeSize?: SortOrder
     videoUrl?: SortOrder
     country?: SortOrder
@@ -31952,7 +31981,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -31982,7 +32012,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -32314,7 +32345,8 @@ export namespace Prisma {
     NearbyLandMark?: StringNullableFilter<"Store"> | string | null
     areaLocality?: StringNullableFilter<"Store"> | string | null
     fullAddress?: StringFilter<"Store"> | string
-    storeSize?: StringFilter<"Store"> | string
+    storeArea?: StringNullableFilter<"Store"> | string | null
+    storeSize?: StringNullableFilter<"Store"> | string | null
     videoUrl?: StringNullableFilter<"Store"> | string | null
     country?: StringNullableFilter<"Store"> | string | null
     state?: StringNullableFilter<"Store"> | string | null
@@ -33152,7 +33184,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -33183,7 +33216,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -33228,7 +33262,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33259,7 +33294,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33333,7 +33369,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -33364,7 +33401,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -33460,7 +33498,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33491,7 +33530,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33520,7 +33560,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -33551,7 +33592,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -33713,7 +33755,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -33744,7 +33787,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34469,7 +34513,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -34500,7 +34545,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -34596,7 +34642,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34627,7 +34674,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34701,7 +34749,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -34732,7 +34781,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -34856,7 +34906,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -34887,7 +34938,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35096,7 +35148,8 @@ export namespace Prisma {
     NearbyLandMark?: string | null
     areaLocality?: string | null
     fullAddress: string
-    storeSize: string
+    storeArea?: string | null
+    storeSize?: string | null
     videoUrl?: string | null
     country?: string | null
     state?: string | null
@@ -35208,7 +35261,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35238,7 +35292,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null
@@ -35268,7 +35323,8 @@ export namespace Prisma {
     NearbyLandMark?: NullableStringFieldUpdateOperationsInput | string | null
     areaLocality?: NullableStringFieldUpdateOperationsInput | string | null
     fullAddress?: StringFieldUpdateOperationsInput | string
-    storeSize?: StringFieldUpdateOperationsInput | string
+    storeArea?: NullableStringFieldUpdateOperationsInput | string | null
+    storeSize?: NullableStringFieldUpdateOperationsInput | string | null
     videoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
     state?: NullableStringFieldUpdateOperationsInput | string | null

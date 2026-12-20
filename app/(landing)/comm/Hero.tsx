@@ -21,17 +21,17 @@ export default function Hero() {
           </div>
 
           <h1 className="max-w-[660px] text-[clamp(3.2rem,6.6vw,6.1rem)] font-semibold leading-[.94] tracking-[-.085em]">
-            Your shop.
+             Rent a shop
             <br />
             <span className="relative inline-block">
-               Right where <span className="relative z-10">People walk.</span>
+               where <span className="relative z-10">customers</span>
               <span className="absolute bottom-[5%] left-0 -z-0 h-[23%] w-full -rotate-1 rounded-sm bg-purple-500" />
             </span>
           </h1>
 
           <p className="mt-7 max-w-[490px] text-[15px] leading-7 text-neutral-600 sm:text-base">
-            Find your next business location—or earn more from the space you
-            already have. Split rent, time, and opportunity on your terms.
+             Rent retail spaces in high-footfall locations, with flexible terms and real
+  foot-traffic insights, so you can pick a spot based on data, not guesswork.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
