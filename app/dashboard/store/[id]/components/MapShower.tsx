@@ -114,12 +114,7 @@ export default function LocationMap({
   return (
     <div className="relative rounded-3xl overflow-hidden mb-8 transition duration-300 w-full">
       {/* Header */}
-      <div className="flex flex-col px-6 pt-6">
-        <h1 className="text-2xl font-semibold">Where you’ll be</h1>
-        <h2 className="text-sm text-gray-500 font-medium">
-          {city}, {state}
-        </h2>
-      </div>
+ 
 
       <div className="mt-4 px-1 md:px-4 pb-6 relative w-full">
         {/* 🚗 Get Directions Button */}

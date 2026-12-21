@@ -309,7 +309,7 @@ export default async function StorePage({ params }: StorePageProps) {
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10">
+            <div className="overflow-hidden rounded-2xl  dark:border-white/10">
               <LocationMap
                 lat={store.latitude}
                 lng={store.longitude}

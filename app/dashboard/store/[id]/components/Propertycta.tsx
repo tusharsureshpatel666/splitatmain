@@ -20,7 +20,7 @@ export default function PropertyEnquiryBanner({
   storeSize,
 }: PropertyEnquiryBannerProps) {
   return (
-    <section className="relative isolate my-10 overflow-hidden rounded-3xl border border-gray-200 bg-white px-6 py-12 shadow-[0_8px_35px_-20px_rgba(0,0,0,0.2)] dark:border-white/10 dark:bg-[#111116] sm:px-10 sm:py-14">
+    <section className="relative isolate mb-[180px] my-10 overflow-hidden rounded-3xl border border-gray-200 bg-white px-6 py-12 shadow-[0_8px_35px_-20px_rgba(0,0,0,0.2)] dark:border-white/10 dark:bg-[#111116] sm:px-10 sm:py-14">
       {/* BACKGROUND ACCENTS */}
       <div className="pointer-events-none absolute -right-20 -top-24 -z-10 size-72 rounded-full bg-primary/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-28 -left-20 -z-10 size-64 rounded-full bg-blue-400/10 blur-3xl" />
