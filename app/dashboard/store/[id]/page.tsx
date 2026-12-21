@@ -479,6 +479,7 @@ export default async function StorePage({ params }: StorePageProps) {
   storeSize={store.storeSize}
 />
 </div>
+<Footer/>
 
 
     </main>
