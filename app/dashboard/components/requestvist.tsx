@@ -74,7 +74,7 @@ const handleSubmit = async (e: React.FormEvent) => {
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim(),
-      url: storeId,
+      storeId: storeId,
     });
     setSuccess(true);
   } catch (error) {

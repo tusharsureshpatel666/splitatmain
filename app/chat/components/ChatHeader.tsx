@@ -14,6 +14,8 @@ import { AvatarFallback } from "@radix-ui/react-avatar";
 import { PiRocketLaunchFill } from "react-icons/pi";
 import { MdAttachMoney } from "react-icons/md";
 import toast from "react-hot-toast";
+import ChatButton from "@/app/dashboard/components/requestvist";
+
 export default function ChatHeader({
   conversationId,
 }: {
@@ -107,12 +109,7 @@ export default function ChatHeader({
           <span className="hidden sm:inline ">Call</span>
         </Button>
 
-        <Link href={`/dashboard/appointed/${header.id}`}>
-          <Button className="rounded-md">
-            <FaPaperPlane className="w-5 h-5" />
-            <span className="hidden sm:inline ">Visit Place</span>
-          </Button>
-        </Link>
+        <ChatButton storeId={header.id}/>
         {/* 
         <Link href={`/dashboard/appointed/${}`}></Link> */}
         {/* <Link href={`/dashboard/tour/${header.id}`}>
